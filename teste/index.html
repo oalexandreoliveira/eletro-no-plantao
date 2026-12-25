@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Cinco eletros</title>
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../arquivos/fontes.css">
+<style>
+.draft{background:#FFC93C;color:#12181D;font-weight:600;font-size:14.5px;padding:9px 18px;text-align:center}:root{color-scheme:dark;--n:#0A1A24;--c:#F6F1E8;--y:#FFC93C;--a:#4FD8E0;--p:#FF8FB2}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--n);color:var(--c);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.l{font-family:"Bricolage Grotesque",Figtree,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}p{margin:0}
+main,header,footer{max-width:1080px;margin:auto;padding-inline:max(4vw,18px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px}header img{width:112px;display:block}
+.nav{display:flex;gap:7px;list-style:none;margin:0;padding:0}.nav li{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 16px "Bricolage Grotesque",sans-serif;background:#17384a;color:#b8c9d1}.nav .now{background:var(--y);color:var(--n)}.nav .ok{background:var(--a);color:var(--n)}.nav .no{background:var(--p);color:var(--n)}
+h1,h2{font-weight:800;font-size:clamp(28px,4.4vw,44px)}.q{margin:14px 0 20px}.q p{color:#c5d2d8;margin-bottom:6px;font-weight:600}
+.tr{overflow-x:auto;border-radius:8px;background:#FFF8F4}.tr img{display:block;width:100%;height:auto}.tr.v{max-width:680px}
+.op{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+button{font:600 17px/1.3 Figtree,sans-serif;min-height:56px;border-radius:9px;cursor:pointer;padding:12px 16px}
+.op button{background:none;border:2px solid #5d7a88;color:var(--c);text-align:left}.op button:hover:enabled{border-color:var(--y)}.op button:disabled{cursor:default;color:#a9bac2}
+.op .ok:disabled{background:var(--a);border-color:var(--a);color:var(--n)}.op .no:disabled{border-color:var(--p);color:var(--p)}
+.ex{background:var(--c);color:#12181D;border-radius:10px;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:center}.ex h3{margin:0 0 4px;font-size:19px}.ex:focus{outline:0}.dr{display:none;font-size:14px;color:#c5d2d8;margin-top:8px}.cart{color:inherit;margin-left:18px}.main{background:var(--y);color:#12181D;border:0}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.res{list-style:none;margin:24px 0;padding:0}.res li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;border-top:1px solid #2b4a5a;padding:14px 0}.res .l{font-size:34px;font-weight:800;color:var(--y)}.res b{display:block}.res .s{font-weight:700;color:var(--a)}.res .no .s{color:var(--p)}
+footer{color:#b8c9d1;font-size:14px;padding-block:34px}
+@media(max-width:640px){.op{grid-template-columns:minmax(0,1fr);gap:9px}.ex{grid-template-columns:minmax(0,1fr)}.tr:not(.v,.w) img{width:760px;max-width:none}.nav li{width:32px;height:32px}.nav{gap:5px}header img{width:92px}.dr{display:block}}
+</style></head><body><div class="draft">Versão inicial. O cadastro e as matrículas ainda não estão abertos.</div>
+<header><img src="../img/arche.webp" alt="Arché Mentoria"><ol class="nav" id="nav" aria-label="Progresso"></ol></header>
+<main id="m" aria-live="polite"></main>
+<footer>Davi Veloso Lima, MÉDICO, CRM/MA 17473. Teste educativo, com traçados simulados. Não substitui avaliação clínica nem protocolo local. As respostas não são guardadas.</footer>
+<script>{
+const Q=[
+{l:'F',n:'Frequência',q:'Qual é a frequência?',o:['Cerca de 75 bpm','Cerca de 115 bpm','Cerca de 150 bpm'],c:1,e:'Há 13 quadradinhos entre uma onda R e a seguinte. 1.500 ÷ 13 dá cerca de 115 bpm.',p:10},
+{l:'R',n:'Ritmo',q:'Que ritmo é este?',o:['Sinusal','Fibrilação atrial','Mobitz I'],c:1,e:'Não há onda P definida, e a distância entre as ondas R muda o tempo todo.',p:12},
+{l:'E',n:'Eixo',q:'Para onde aponta o eixo?',o:['Eixo normal','Desvio para a esquerda','Desvio para a direita'],c:1,e:'D1 é positivo e aVF é negativo, então D2 desempata. Aqui D2 é negativo: desvio para a esquerda.',p:14,w:1},
+{l:'I',n:'Intervalos',q:'O que você acha do intervalo PR?',o:['Curto','Normal','Longo'],c:2,e:'Ele ocupa 7 quadradinhos, ou 280 ms. O esperado vai até 200 ms. Todas as P conduzem: é um bloqueio AV de 1º grau.',p:15},
+{l:'O',n:'Ondas',q:'O que o QRS mostra em V1 e V6?',o:['Bloqueio de ramo direito','Bloqueio de ramo esquerdo','QRS estreito, sem bloqueio'],c:1,e:'O QRS é largo, predomina para baixo em V1 e tem R larga com entalhe em V6.',p:18,v:1}];
+const m=document.getElementById('m'),nav=document.getElementById('nav');let i=0,r=[];
+const snap=()=>{};
+const draw=()=>{nav.innerHTML=Q.map((x,k)=>`<li class="${k in r?(r[k]===x.c?'ok':'no'):k===i?'now':''}" aria-label="${x.n}">${x.l}</li>`).join('');i<Q.length?ask():end()};
+const ask=()=>{const x=Q[i],a=r[i],f=a!==undefined;
+m.innerHTML=`<div class="q"><p>${x.n}, eletro ${i+1} de 5</p><h1>${x.q}</h1></div><div class="tr ${x.v?'v':x.w?'w':''}" tabindex="0"><img src="../img/t${i+1}.svg" alt="Traçado ${i+1}, para leitura visual"></div>${x.v||x.w?'':'<p class="dr">Arraste o traçado para ver o resto.</p>'}<div class="op">${x.o.map((o,k)=>`<button data-k="${k}" ${f?'disabled':''} class="${f&&k===x.c?'ok':f&&k===a?'no':''}">${o}${f&&k===x.c?' ✓':f&&k===a?' ✗':''}</button>`).join('')}</div>${f?`<div class="ex" tabindex="-1" id="ex"><div><h3>${a===x.c?'Certo.':'Ainda não.'}</h3><p>${x.e} Está na página ${x.p} da cartilha.</p></div><button class="main" id="nx">${i<4?'Próximo eletro':'Ver o resultado'}</button></div>`:''}`;
+m.querySelectorAll('.op button').forEach(b=>b.addEventListener('click',()=>{r[i]=+b.dataset.k;snap();draw();const e=document.getElementById('ex');e.focus({preventScroll:true});e.scrollIntoView({block:'nearest'})}));
+document.getElementById('nx')?.addEventListener('click',()=>{i++;snap();draw();scrollTo(0,0)})};
+const end=()=>{const n=Q.filter((x,k)=>r[k]===x.c).length,w=Q.find((x,k)=>r[k]!==x.c);
+m.innerHTML=`<div class="q"><p>Resultado</p><h1>${n===5?'As cinco letras estão firmes.':n===0?'Comece pela página 3, com o método.':`${n} de 5. Comece pela página ${w.p}.`}</h1></div><ul class="res">${Q.map((x,k)=>{const g=r[k]===x.c;return`<li class="${g?'':'no'}"><span class="l">${x.l}</span><span><b>${x.n}</b>${x.e}</span><span class="s">${g?'Firme':'Rever p. '+x.p}</span></li>`}).join('')}</ul><button class="main" id="de">Fazer de novo</button> <a class="cart" href="../">Ainda não tenho a cartilha</a>`;
+document.getElementById('de').addEventListener('click',()=>{i=0;r=[];snap();draw();scrollTo(0,0)})};
+const start=d=>{if(d&&Array.isArray(d.r)){i=d.i|0;r=d.r}draw()};
+start();
+}</script></body></html>
